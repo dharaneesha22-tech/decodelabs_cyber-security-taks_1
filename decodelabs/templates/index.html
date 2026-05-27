@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link rel="stylesheet"
+href="{{url_for(
+'static',
+filename='style.css')}}">
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>
+AI Password Security Analyzer 🔐
+</h1>
+
+<form method="POST">
+
+<input
+id="pass"
+type="password"
+name="password"
+placeholder="Enter Password">
+
+<button>
+Analyze
+</button>
+
+</form>
+
+<button onclick=
+"toggle()">
+Show/Hide
+</button>
+
+<h3>{{result}}</h3>
+
+<p>
+Score:
+{{score}}/5
+</p>
+
+<p>
+Entropy:
+{{entropy}}
+bits
+</p>
+
+{% for i in feedback %}
+
+<li>{{i}}</li>
+
+{% endfor %}
+
+<h3>
+Suggested Secure Password:
+</h3>
+
+<p>
+{{generated}}
+</p>
+
+</div>
+
+<script>
+
+function toggle(){
+
+x=
+document.getElementById(
+"pass"
+);
+
+if(
+x.type=="password"
+)
+
+x.type="text";
+
+else
+
+x.type=
+"password";
+
+}
+
+</script>
+
+</body>
+</html>
